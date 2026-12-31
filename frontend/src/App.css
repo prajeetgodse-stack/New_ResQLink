@@ -1,0 +1,1290 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #f5f8fc;
+  background: #07121d;
+  font-synthesis: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #07121d;
+  color: #f5f8fc;
+  min-width: 320px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #10283b 0%, transparent 65%),
+    #07121d;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+  min-height: 365px;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  position: relative;
+  overflow: hidden;
+  background: #071522;
+  border-bottom: 1px solid #294257;
+}
+
+.hero-content {
+  padding: 35px 22px 35px 4.5vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    105deg,
+    #071522 78%,
+    rgba(7, 21, 34, 0.94)
+  );
+}
+
+.hero-tag {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid #36536a;
+  border-radius: 30px;
+  color: #e7edf5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 17px;
+}
+
+.hero-tag svg {
+  color: #ff4848;
+}
+
+.hero-content h1 {
+  font-size: clamp(36px, 3.6vw, 54px);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -1.9px;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.hero-content h1 span {
+  color: #f04444;
+}
+
+.hero-content > p {
+  max-width: 570px;
+  color: #c1ccd7;
+  font-size: 15px;
+  line-height: 1.55;
+  margin-bottom: 21px;
+}
+
+/* HERO BUTTONS */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-report-btn,
+.hero-track-btn {
+  min-height: 52px;
+  padding: 0 23px;
+  border-radius: 10px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.hero-report-btn {
+  color: white;
+  background: linear-gradient(135deg, #fa4141, #c91e2b);
+  border: 1px solid #ff6262;
+  box-shadow: 0 5px 20px rgba(225, 38, 38, 0.2);
+}
+
+.hero-report-btn:hover {
+  background: #ff4545;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px rgba(225, 38, 38, 0.3);
+}
+
+.hero-track-btn {
+  color: white;
+  border: 2px solid #08b9e9;
+  background: rgba(8, 35, 52, 0.9);
+}
+
+.hero-track-btn svg {
+  color: #25d0ff;
+}
+
+.hero-track-btn:hover {
+  background: #123b50;
+  transform: translateY(-2px);
+}
+
+/* HERO IMAGE */
+
+.hero-image-area {
+  position: relative;
+  min-height: 365px;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7, 21, 34, 0.28),
+      transparent 35%
+    ),
+    url('/rescue-team.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 15, 25, 0.25),
+    transparent 45%
+  );
+}
+
+.hero-image-label {
+  display: none;
+}
+
+/* =========================================
+   SERVICE CARDS
+========================================= */
+
+.services-section {
+  padding: 19px 2.6vw 20px;
+  background: #081522;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.service-card {
+  min-height: 115px;
+  padding: 14px 14px 12px;
+  border: 1px solid;
+  border-radius: 11px;
+  position: relative;
+  transition: 0.2s ease;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+.service-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.service-icon {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.service-card h3 {
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.service-card p {
+  max-width: 95%;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #d0d9e2;
+  padding-right: 10px;
+}
+
+.service-arrow {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+}
+
+/* CARD COLOURS */
+
+.service-card.red {
+  border-color: #ed3d3d;
+  background: linear-gradient(135deg, #321b25, #1b1723);
+}
+
+.red .service-icon {
+  color: #ff6666;
+  background: #66272e;
+}
+
+.red .service-arrow {
+  color: #ff7777;
+}
+
+.service-card.blue {
+  border-color: #079fe4;
+  background: linear-gradient(135deg, #102d43, #10202e);
+}
+
+.blue .service-icon {
+  color: #65d5ff;
+  background: #15547b;
+}
+
+.blue .service-arrow {
+  color: #30caff;
+}
+
+.service-card.amber {
+  border-color: #e6a000;
+  background: linear-gradient(135deg, #382c18, #211e19);
+}
+
+.amber .service-icon {
+  color: #ffcf54;
+  background: #614414;
+}
+
+.amber .service-arrow {
+  color: #ffc13a;
+}
+
+.service-card.green {
+  border-color: #00bd83;
+  background: linear-gradient(135deg, #10382f, #10251f);
+}
+
+.green .service-icon {
+  color: #5df0b7;
+  background: #125c49;
+}
+
+.green .service-arrow {
+  color: #3fe3a5;
+}
+
+.service-card.purple {
+  border-color: #a64bd4;
+  background: linear-gradient(135deg, #30203e, #1e192b);
+}
+
+.purple .service-icon {
+  color: #dba3ff;
+  background: #59336f;
+}
+
+.purple .service-arrow {
+  color: #d99aff;
+}
+
+/* =========================================
+   OPERATIONS SECTION
+========================================= */
+
+.operations-section {
+  margin: 0 1.8vw 24px;
+  padding: 17px;
+  border: 1px solid #3b5b70;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #10283a, #091a29);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.operations-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.operations-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.operations-title > svg {
+  color: #16bde9;
+}
+
+.operations-title h2 {
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.operations-title p {
+  color: #aabac8;
+  font-size: 11px;
+}
+
+.operations-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #77dcb3;
+  font-size: 11px;
+  white-space: nowrap;
+  padding: 9px 12px;
+  border-radius: 25px;
+  background: rgba(13, 130, 91, 0.13);
+  border: 1px solid rgba(48, 183, 133, 0.25);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #20d995;
+  box-shadow: 0 0 10px rgba(32, 217, 149, 0.6);
+}
+
+.operations-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.95fr 0.95fr;
+  gap: 13px;
+}
+
+.operation-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3b5d72;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #0d2536, #0a1a28);
+}
+
+.panel-heading {
+  height: 41px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #294357;
+}
+
+.panel-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+}
+
+.panel-heading h3 svg {
+  color: #1fc8ef;
+}
+
+.view-all {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #42d3f8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   MAP PANEL
+========================================= */
+
+.map-content {
+  height: 205px;
+  position: relative;
+  overflow: hidden;
+  background-color: #0b2635;
+  background-image:
+    linear-gradient(32deg, transparent 46%, #b58a4c 47%, #b58a4c 48%, transparent 49%),
+    linear-gradient(112deg, transparent 45%, #277d77 46%, #277d77 47%, transparent 48%),
+    repeating-linear-gradient(0deg, transparent 0 24px, rgba(21, 116, 135, 0.42) 25px 26px),
+    repeating-linear-gradient(90deg, transparent 0 29px, rgba(21, 116, 135, 0.42) 30px 31px);
+}
+
+.map-content::before,
+.map-content::after {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 3px;
+  left: -20%;
+  top: 55%;
+  background: #187e70;
+  transform: rotate(-28deg);
+  opacity: 0.75;
+}
+
+.map-content::after {
+  top: 35%;
+  transform: rotate(25deg);
+  background: #b18b4c;
+}
+
+.map-place {
+  position: absolute;
+  z-index: 2;
+  color: #dce8ed;
+  font-size: 10px;
+  text-shadow: 0 2px 4px #07121d;
+}
+
+.powai {
+  top: 8%;
+  left: 64%;
+}
+
+.ghatkopar {
+  top: 40%;
+  left: 48%;
+}
+
+.kurla {
+  bottom: 16%;
+  left: 35%;
+}
+
+.andheri {
+  top: 48%;
+  left: 9%;
+}
+
+.mumbai {
+  bottom: 36%;
+  left: 27%;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sion {
+  bottom: 5%;
+  left: 24%;
+}
+
+.map-pin {
+  position: absolute;
+  z-index: 3;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 13px currentColor;
+}
+
+.pin-one {
+  top: 48%;
+  left: 59%;
+  color: white;
+  background: #e63737;
+  width: 37px;
+  height: 37px;
+}
+
+.pin-two {
+  top: 24%;
+  left: 32%;
+  color: white;
+  background: #168bd1;
+}
+
+.pin-three {
+  bottom: 15%;
+  left: 14%;
+  color: white;
+  background: #099e69;
+}
+
+.pin-four {
+  bottom: 14%;
+  right: 31%;
+  color: white;
+  background: #168bd1;
+}
+
+.map-legend {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid #4b6575;
+  border-radius: 8px;
+  background: rgba(5, 19, 30, 0.9);
+  font-size: 9px;
+}
+
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.map-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-red {
+  background: #ff4848;
+}
+
+.legend-blue {
+  background: #25bfff;
+}
+
+.legend-green {
+  background: #20d995;
+}
+
+/* =========================================
+   ALERT PANEL
+========================================= */
+
+.alert-list {
+  padding: 5px 10px;
+}
+
+.alert-item {
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 3px;
+  border-bottom: 1px solid #294357;
+}
+
+.alert-item:last-child {
+  border-bottom: 0;
+}
+
+.alert-symbol {
+  width: 29px;
+  min-width: 29px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+}
+
+.critical .alert-symbol {
+  color: #ff6262;
+}
+
+.warning .alert-symbol {
+  color: #ffc342;
+}
+
+.alert-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-information h4 {
+  font-size: 11px;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.alert-information p {
+  font-size: 9px;
+  color: #aebdca;
+}
+
+.alert-time {
+  color: #b3c1ce;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   HOSPITAL PANEL
+========================================= */
+
+.hospital-list {
+  padding: 5px 11px;
+}
+
+.hospital-item {
+  min-height: 51px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid #294357;
+}
+
+.hospital-item:last-child {
+  border-bottom: 0;
+}
+
+.hospital-pin {
+  width: 29px;
+  min-width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #2ccdf5;
+  background: rgba(0, 163, 220, 0.12);
+}
+
+.hospital-information {
+  flex: 1;
+  min-width: 0;
+}
+
+.hospital-information h4 {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.hospital-information p {
+  font-size: 9px;
+  color: #aabac8;
+}
+
+.bed-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px;
+  border-radius: 6px;
+  background: #075e3c;
+  color: #a4ffd0;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   REPORT BANNER
+========================================= */
+
+.report-section {
+  margin: 0 2.6vw 45px;
+  padding: 25px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid #713c48;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #2b1825, #142333);
+}
+
+.report-section span {
+  color: #ff7777;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.report-section h2 {
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.report-section p {
+  color: #aebdca;
+  font-size: 12px;
+}
+
+.report-section-button {
+  padding: 13px 17px;
+  border-radius: 7px;
+  background: #d92e35;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+  .hero-section {
+    grid-template-columns: 46% 54%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(32px, 3.5vw, 43px);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .operations-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .map-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 40px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-image-area {
+    min-height: 250px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .operations-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .operations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    grid-column: auto;
+  }
+
+  .report-section {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 440px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-report-btn,
+  .hero-track-btn {
+    width: 100%;
+  }
+
+  .operations-title h2 {
+    font-size: 17px;
+  }
+
+  .operations-title p {
+    line-height: 1.5;
+  }
+}
+
+
+/* HERO BUTTON ALIGNMENT FIX */
+
+.hero-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+
+.hero-report-btn,
+.hero-track-btn {
+  width: auto;
+  min-height: 52px;
+  white-space: nowrap;
+}
+
+@media (max-width: 440px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-report-btn,
+  .hero-track-btn {
+    width: 100%;
+  }
+}
+
+/* FINAL HERO SIZE AND IMAGE ADJUSTMENTS */
+
+.hero-section {
+  min-height: 340px;
+  grid-template-columns: 46% 54%;
+}
+
+.hero-content {
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.hero-content h1 {
+  font-size: clamp(34px, 3.3vw, 49px);
+  margin-bottom: 12px;
+}
+
+.hero-content > p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.hero-image-area {
+  min-height: 340px;
+  background-size: cover;
+  background-position: center 43%;
+}
+
+@media (max-width: 700px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image-area {
+    min-height: 250px;
+  }
+}
+
+/* HERO FINAL REFINEMENT */
+
+.hero-content {
+  align-items: flex-start;
+  padding-left: 4.5vw;
+}
+
+.hero-content > p {
+  text-align: left;
+}
+
+.hero-image-area {
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+.hero-content h1 {
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .hero-content {
+    align-items: flex-start;
+  }
+}
+
+/* FEATURE CARD TEXT ALIGNMENT */
+
+.service-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-card-title {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: clamp(10px, 0.95vw, 14px);
+  letter-spacing: -0.3px;
+}
+
+.service-card-description {
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .service-card-title {
+    white-space: normal;
+  }
+}
+
+
+
+/* =========================================
+   RESQLINK LIVE OPERATIONS DASHBOARD
+========================================= */
+
+.operations-section {
+  margin: 5px 1.8vw 28px;
+  padding: 21px;
+  border: 1px solid #35566e;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #10283a, #091a29);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.operations-heading {
+  margin-bottom: 20px;
+}
+
+.operations-title {
+  gap: 15px;
+}
+
+.operations-title > svg {
+  color: #20c8f0;
+  background: rgba(32, 200, 240, 0.1);
+  padding: 7px;
+  border-radius: 10px;
+  box-sizing: content-box;
+}
+
+.operations-title h2 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.operations-title p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.operations-status {
+  padding: 10px 15px;
+  font-size: 11px;
+}
+
+/* Dashboard panels */
+
+.operations-grid {
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.operation-panel {
+  min-height: 255px;
+  border: 1px solid #34566d;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #102b3e, #091d2d);
+  transition: border-color 0.25s ease;
+}
+
+.operation-panel:hover {
+  border-color: #4b829e;
+}
+
+.panel-heading {
+  height: 49px;
+  padding: 0 15px;
+  background: rgba(17, 46, 64, 0.65);
+}
+
+.panel-heading h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.view-all {
+  cursor: pointer;
+  font-size: 11px;
+}
+
+/* Map */
+
+.map-content {
+  height: 205px;
+  background-color: #0b2635;
+}
+
+/* Alerts */
+
+.alert-list {
+  padding: 8px 13px;
+}
+
+.alert-item {
+  min-height: 58px;
+  padding: 9px 3px;
+  gap: 11px;
+}
+
+.alert-information h4 {
+  font-size: 11px;
+}
+
+.alert-information p {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.alert-time {
+  font-size: 10px;
+}
+
+/* Hospitals */
+
+.hospital-list {
+  padding: 8px 13px;
+}
+
+.hospital-item {
+  min-height: 58px;
+  gap: 11px;
+}
+
+.hospital-information h4 {
+  font-size: 11px;
+}
+
+.hospital-information p {
+  font-size: 10px;
+}
+
+.bed-status {
+  padding: 8px;
+  font-size: 10px;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 1050px) {
+  .operations-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .map-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .operations-section {
+    margin: 5px 3% 25px;
+    padding: 14px;
+  }
+
+  .operations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    grid-column: auto;
+  }
+
+  .operations-title h2 {
+    font-size: 19px;
+  }
+}
+
+
+/* RESQLINK LIVE OPERATIONS DASHBOARD */
+
+.operations-section {
+  margin: 5px 1.8vw 28px;
+  padding: 21px;
+  border: 1px solid #35566e;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #10283a, #091a29);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+}
+
+.operations-heading {
+  margin-bottom: 20px;
+}
+
+.operations-title {
+  gap: 15px;
+}
+
+.operations-title > svg {
+  color: #20c8f0;
+  background: rgba(32, 200, 240, .1);
+  padding: 7px;
+  border-radius: 10px;
+  box-sizing: content-box;
+}
+
+.operations-title h2 {
+  font-size: 23px;
+  letter-spacing: -.5px;
+}
+
+.operations-title p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.operations-status {
+  padding: 10px 15px;
+  font-size: 11px;
+}
+
+.operations-grid {
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.operation-panel {
+  min-height: 255px;
+  border: 1px solid #34566d;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #102b3e, #091d2d);
+  transition: border-color .25s ease;
+}
+
+.operation-panel:hover {
+  border-color: #4b829e;
+}
+
+.panel-heading {
+  height: 49px;
+  padding: 0 15px;
+  background: rgba(17, 46, 64, .65);
+}
+
+.panel-heading h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.view-all {
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.map-content {
+  height: 205px;
+  background-color: #0b2635;
+}
+
+.alert-list {
+  padding: 8px 13px;
+}
+
+.alert-item {
+  min-height: 58px;
+  padding: 9px 3px;
+  gap: 11px;
+}
+
+.alert-information h4 {
+  font-size: 11px;
+}
+
+.alert-information p {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.alert-time {
+  font-size: 10px;
+}
+
+.hospital-list {
+  padding: 8px 13px;
+}
+
+.hospital-item {
+  min-height: 58px;
+  gap: 11px;
+}
+
+.hospital-information h4 {
+  font-size: 11px;
+}
+
+.hospital-information p {
+  font-size: 10px;
+}
+
+.bed-status {
+  padding: 8px;
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+  .operations-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .map-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .operations-section {
+    margin: 5px 3% 25px;
+    padding: 14px;
+  }
+
+  .operations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    grid-column: auto;
+  }
+
+  .operations-title h2 {
+    font-size: 19px;
+  }
+}

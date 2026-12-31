@@ -1,0 +1,143 @@
+
+.navbar {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 4.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #071522;
+  border-bottom: 1px solid #294052;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+/* Brand */
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(145deg, #ff4949, #f07824);
+  box-shadow: 0 0 18px rgba(255, 65, 55, 0.25);
+}
+
+.brand-text h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.brand-text h2 span {
+  color: #ff783e;
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  color: #a9bac8;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+}
+
+/* Navigation */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d5e0e9;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 550;
+  position: relative;
+  white-space: nowrap;
+  transition: 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+}
+
+.nav-links a.active {
+  border-bottom: 3px solid #f13b3b;
+}
+
+.nav-links a.active svg {
+  color: #ff4141;
+}
+
+/* Login button */
+
+.login-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #f63c3c, #c91f2c);
+  color: #ffffff;
+  border: 1px solid #ff5555;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(239, 55, 55, 0.25);
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 12px 3%;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links a {
+    height: 45px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .brand-text h2 {
+    font-size: 23px;
+  }
+}

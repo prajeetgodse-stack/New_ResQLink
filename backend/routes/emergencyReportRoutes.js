@@ -1,3 +1,4 @@
+
 const express = require("express");
 
 const authenticateToken = require("../middleware/authMiddleware");
@@ -6,17 +7,15 @@ const authorizeRoles = require("../middleware/roleMiddleware");
 const {
     createEmergencyReport,
     getEmergencyReports,
-    confirmEmergencyReport
+    getMyEmergencyReports,
+    reviewEmergencyReport,
+    confirmEmergencyReport,
+    rejectEmergencyReport
 } = require("../controllers/emergencyReportController");
 
 const router = express.Router();
 
-
-// ======================================
-// CREATE EMERGENCY REPORT
-// Citizen only
-// ======================================
-
+// Citizen: Submit a new emergency report
 router.post(
     "/",
     authenticateToken,
@@ -24,12 +23,16 @@ router.post(
     createEmergencyReport
 );
 
+// Citizen: View their own submitted emergency reports
+// Keep this route before the general GET route.
+router.get(
+    "/my-reports",
+    authenticateToken,
+    authorizeRoles(1),
+    getMyEmergencyReports
+);
 
-// ======================================
-// GET ALL EMERGENCY REPORTS
-// Administrator only
-// ======================================
-
+// Admin: View all emergency reports
 router.get(
     "/",
     authenticateToken,
@@ -37,12 +40,15 @@ router.get(
     getEmergencyReports
 );
 
+// Admin: Mark an emergency report for review
+router.patch(
+    "/:id/review",
+    authenticateToken,
+    authorizeRoles(4),
+    reviewEmergencyReport
+);
 
-// ======================================
-// CONFIRM EMERGENCY REPORT
-// Administrator only
-// ======================================
-
+// Admin: Confirm an emergency report
 router.patch(
     "/:id/confirm",
     authenticateToken,
@@ -50,6 +56,12 @@ router.patch(
     confirmEmergencyReport
 );
 
+// Admin: Reject an emergency report
+router.patch(
+    "/:id/reject",
+    authenticateToken,
+    authorizeRoles(4),
+    rejectEmergencyReport
+);
 
 module.exports = router;
-

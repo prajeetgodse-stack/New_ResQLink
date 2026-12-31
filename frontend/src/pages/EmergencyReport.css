@@ -1,0 +1,366 @@
+
+/* =========================================
+   RESQLINK - EMERGENCY REPORT PAGE
+========================================= */
+
+.emergency-report-page {
+    min-height: 100vh;
+    background: #0b1220;
+    color: #f8fafc;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    padding-bottom: 50px;
+}
+
+/* HEADER */
+
+.emergency-report-header {
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111c2e;
+    border-bottom: 1px solid #26364c;
+}
+
+.emergency-report-header button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: 1px solid #40516a;
+    color: #dbeafe;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.emergency-report-header button:hover {
+    background: #26364c;
+}
+
+.emergency-report-header div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+/* MAIN CONTAINER */
+
+.emergency-report-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+/* PAGE HEADING */
+
+.emergency-report-heading {
+    margin-bottom: 30px;
+}
+
+.emergency-report-heading span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fb7185;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.emergency-report-heading h1 {
+    font-size: 34px;
+    margin: 15px 0 10px;
+    color: #ffffff;
+}
+
+.emergency-report-heading p {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.emergency-report-form {
+    background: #111c2e;
+    border: 1px solid #26364c;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* QUESTIONS */
+
+.report-question {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.report-question label {
+    color: #f1f5f9;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* INPUTS AND SELECTS */
+
+.report-question select,
+.report-question input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+    background: #0b1220;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.report-question select:focus,
+.report-question input:focus {
+    border-color: #38bdf8;
+}
+
+.report-question select option {
+    background: #111c2e;
+    color: #ffffff;
+}
+
+.report-question input::placeholder {
+    color: #64748b;
+}
+
+/* OPTION BUTTONS */
+
+.report-option-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.report-option {
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #40516a;
+    border-radius: 9px;
+    background: #172438;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s ease;
+}
+
+.report-option:hover {
+    border-color: #38bdf8;
+    color: #ffffff;
+}
+
+.report-option.selected {
+    background: rgba(14, 165, 233, 0.15);
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+}
+
+/* LOCATION BUTTONS */
+
+.location-mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.location-mode-buttons .report-option {
+    min-height: 55px;
+}
+
+/* GPS LOCATION */
+
+.gps-location-box {
+    padding: 18px;
+    border: 1px dashed #40516a;
+    background: #0b1220;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gps-location-box button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.gps-location-box button:hover {
+    background: #0369a1;
+}
+
+.gps-location-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.gps-location-box p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4ade80;
+    font-size: 13px;
+}
+
+/* ERROR MESSAGE */
+
+.report-error-message {
+    padding: 13px 16px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    color: #fca5a5;
+    font-size: 14px;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-emergency-btn {
+    min-height: 52px;
+    padding: 14px 20px;
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-emergency-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.submit-emergency-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* DISCLAIMER */
+
+.report-disclaimer {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+}
+
+/* SUCCESS SCREEN */
+
+.emergency-success-card {
+    width: 90%;
+    max-width: 500px;
+    margin: 100px auto;
+    padding: 40px 30px;
+    background: #111c2e;
+    border: 1px solid #26364c;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.emergency-success-card > svg {
+    color: #4ade80;
+    margin-bottom: 15px;
+}
+
+.emergency-success-card h1 {
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.emergency-success-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.emergency-success-card button {
+    margin-top: 20px;
+    padding: 13px 22px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.emergency-success-card button:hover {
+    background: #0369a1;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .emergency-report-header {
+        padding: 14px 5%;
+    }
+
+    .emergency-report-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .emergency-report-heading h1 {
+        font-size: 27px;
+    }
+
+    .emergency-report-form {
+        padding: 20px 16px;
+        gap: 23px;
+    }
+
+    .report-option-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-mode-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .emergency-report-header div {
+        font-size: 19px;
+    }
+}
+

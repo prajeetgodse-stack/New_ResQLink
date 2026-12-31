@@ -1,22 +1,34 @@
+
 const express = require("express");
 
 const {
     registerUser,
-    loginUser
+    loginUser,
+    citizenLogin
 } = require("../controllers/authController");
 
 const router = express.Router();
 
+// ======================================
+// USER REGISTRATION
+// ======================================
 
-// ===============================
-// AUTH ROUTES
-// ===============================
-
-// Register a new user
 router.post("/register", registerUser);
 
-// Login an existing user
+
+// ======================================
+// ADMIN LOGIN
+// ======================================
+
 router.post("/login", loginUser);
 
 
+// ======================================
+// CITIZEN LOGIN
+// ======================================
+
+router.post("/citizen-login", citizenLogin);
+
+
 module.exports = router;
+
