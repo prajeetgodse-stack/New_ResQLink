@@ -6,6 +6,48 @@ const {
 } = require("../services/sachetAlertService");
 
 // ======================================
+// HELPER: LOCATION DATA FOR ALERTS
+// ======================================
+
+const ALERT_LOCATION_QUERY = `
+    LEFT JOIN LATERAL (
+        SELECT
+            jsonb_agg(
+                jsonb_build_object(
+                    'location_id', matched.location_id,
+                    'area_name', matched.area_name,
+                    'city', matched.city
+                )
+                ORDER BY matched.location_id
+            ) AS locations
+        FROM (
+            SELECT DISTINCT
+                l.location_id,
+                l.area_name,
+                l.city
+            FROM alert_locations al
+            JOIN locations l
+                ON l.location_id = al.location_id
+            WHERE al.alert_id = a.alert_id
+
+            UNION
+
+            SELECT
+                l.location_id,
+                l.area_name,
+                l.city
+            FROM locations l
+            WHERE l.location_id = a.location_id
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM alert_locations al
+                  WHERE al.alert_id = a.alert_id
+              )
+        ) matched
+    ) location_data ON TRUE
+`;
+
+// ======================================
 // 1. GET ALL ACTIVE ALERTS
 // ======================================
 
@@ -25,6 +67,10 @@ const getAllAlerts = async (req, res) => {
                 a.location_id,
                 l.city,
                 l.area_name,
+                COALESCE(
+                    location_data.locations,
+                    '[]'::jsonb
+                ) AS locations,
                 a.source_name,
                 a.external_id,
                 a.source_url,
@@ -33,6 +79,7 @@ const getAllAlerts = async (req, res) => {
              FROM alerts a
              LEFT JOIN locations l
                 ON a.location_id = l.location_id
+             ${ALERT_LOCATION_QUERY}
              WHERE a.is_active = TRUE
                AND (
                    a.expires_at IS NULL
@@ -42,6 +89,7 @@ const getAllAlerts = async (req, res) => {
         );
 
         res.status(200).json(result.rows);
+
     } catch (error) {
         console.error("Get alerts error:", error);
 
@@ -63,10 +111,15 @@ const getAlertById = async (req, res) => {
             `SELECT
                 a.*,
                 l.city,
-                l.area_name
+                l.area_name,
+                COALESCE(
+                    location_data.locations,
+                    '[]'::jsonb
+                ) AS locations
              FROM alerts a
              LEFT JOIN locations l
                 ON a.location_id = l.location_id
+             ${ALERT_LOCATION_QUERY}
              WHERE a.alert_id = $1
                AND a.is_active = TRUE
                AND (
@@ -83,6 +136,7 @@ const getAlertById = async (req, res) => {
         }
 
         res.status(200).json(result.rows[0]);
+
     } catch (error) {
         console.error("Get alert by ID error:", error);
 
@@ -195,6 +249,7 @@ const createAlert = async (req, res) => {
             message: "Alert created successfully.",
             alert: result.rows[0]
         });
+
     } catch (error) {
         console.error("Create alert error:", error);
 
@@ -230,6 +285,7 @@ const deactivateAlert = async (req, res) => {
             message: "Alert deactivated successfully.",
             alert: result.rows[0]
         });
+
     } catch (error) {
         console.error("Deactivate alert error:", error);
 
@@ -251,6 +307,7 @@ const ingestSachetAlerts = async (req, res) => {
             message: "SACHET alert ingestion completed.",
             summary: result
         });
+
     } catch (error) {
         console.error(
             "SACHET ingestion controller error:",

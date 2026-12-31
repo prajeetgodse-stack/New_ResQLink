@@ -15,7 +15,6 @@ const xmlParser = new XMLParser({
     trimValues: true
 });
 
-// SACHET severity to ResQLink severity
 const SEVERITY_MAP = {
     Minor: "Low",
     Moderate: "Medium",
@@ -23,66 +22,55 @@ const SEVERITY_MAP = {
     Extreme: "Critical"
 };
 
-// ------------------------------------------
+// ======================================
 // HELPER FUNCTIONS
-// ------------------------------------------
+// ======================================
 
 function getValue(object, field) {
-    if (!object || typeof object !== "object") {
-        return null;
-    }
+    if (!object || typeof object !== "object") return null;
 
     return object[`cap:${field}`] ?? object[field] ?? null;
 }
 
 function toArray(value) {
-    if (value === null || value === undefined) {
-        return [];
-    }
+    if (value === null || value === undefined) return [];
 
     return Array.isArray(value) ? value : [value];
 }
 
 function cleanText(value) {
-    if (value === null || value === undefined) {
-        return "";
-    }
+    if (value === null || value === undefined) return "";
 
-    if (typeof value === "object") {
-        return "";
-    }
+    if (typeof value === "object") return "";
 
     return String(value).trim();
 }
 
+// Preserve UTC timezone information.
 function parseDate(value) {
     const dateText = cleanText(value);
 
-    if (!dateText) {
-        return null;
-    }
+    if (!dateText) return null;
 
     const date = new Date(dateText);
 
-    if (Number.isNaN(date.getTime())) {
-        return null;
-    }
+    if (Number.isNaN(date.getTime())) return null;
 
-    // Store a consistent UTC timestamp.
-    return date.toISOString().slice(0, 19);
+    return date.toISOString();
 }
 
 function normalizeLocation(value) {
     return cleanText(value)
         .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, "")
+        .replace(/\b(districts?|of maharashtra)\b/g, " ")
+        .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
 }
 
-// ------------------------------------------
-// FETCH LOCATION RECORDS FROM DATABASE
-// ------------------------------------------
+// ======================================
+// GET MAHARASHTRA LOCATIONS
+// ======================================
 
 async function getLocations() {
     const result = await pool.query(
@@ -94,55 +82,77 @@ async function getLocations() {
     return result.rows;
 }
 
-// Match only exact known area/city names.
-// Do not guess a location when the match is ambiguous.
-function matchLocation(affectedArea, locations) {
+// ======================================
+// MATCH MULTIPLE LOCATIONS
+// ======================================
+
+function matchLocations(affectedArea, locations) {
     const areaText = cleanText(affectedArea);
 
-    if (!areaText) {
-        return null;
-    }
+    if (!areaText) return [];
 
     const parts = areaText
-        .split(/[,;|/]+/)
+        .split(/[,;|/]+|\band\b/i)
         .map(normalizeLocation)
         .filter(Boolean);
 
-    const areaNames = parts.length > 0
-        ? parts
-        : [normalizeLocation(areaText)];
+    const matchedIds = new Set();
 
-    // Prefer an exact area_name match.
-    for (const name of areaNames) {
-        const matches = locations.filter(
-            location =>
-                normalizeLocation(location.area_name) === name
+    for (const name of parts) {
+
+        // Only an explicit Maharashtra reference
+        // is treated as a statewide alert.
+        if (name === "maharashtra") {
+            return locations.map(location => location.location_id);
+        }
+
+        // Mumbai City, Mumbai Sub and Mumbai Suburban
+        // map to the Mumbai locations in our database.
+        if (
+            name === "mumbai city" ||
+            name === "mumbai sub" ||
+            name === "mumbai suburban"
+        ) {
+            locations
+                .filter(location =>
+                    normalizeLocation(location.city) === "mumbai"
+                )
+                .forEach(location =>
+                    matchedIds.add(location.location_id)
+                );
+
+            continue;
+        }
+
+        // Match exact area names first.
+        const areaMatches = locations.filter(location =>
+            normalizeLocation(location.area_name) === name
         );
 
-        if (matches.length === 1) {
-            return matches[0].location_id;
-        }
-    }
+        if (areaMatches.length > 0) {
+            areaMatches.forEach(location =>
+                matchedIds.add(location.location_id)
+            );
 
-    // Otherwise, use an exact city match.
-    for (const name of areaNames) {
-        const matches = locations.filter(
-            location =>
-                normalizeLocation(location.city) === name
+            continue;
+        }
+
+        // Match city names.
+        const cityMatches = locations.filter(location =>
+            normalizeLocation(location.city) === name
         );
 
-        if (matches.length === 1) {
-            return matches[0].location_id;
-        }
+        cityMatches.forEach(location =>
+            matchedIds.add(location.location_id)
+        );
     }
 
-    // No reliable match: keep location_id NULL.
-    return null;
+    return [...matchedIds];
 }
 
-// ------------------------------------------
-// FETCH ALERT LISTING
-// ------------------------------------------
+// ======================================
+// FETCH SACHET LISTING
+// ======================================
 
 async function fetchSachetListing() {
     const response = await fetch(FEED_URL);
@@ -163,15 +173,11 @@ async function fetchSachetListing() {
         const title = $(element).text().trim();
         const link = $(element).attr("href");
 
-        if (!title || !link) {
-            return;
-        }
+        if (!title || !link) return;
 
         const capUrl = new URL(link, FEED_URL).href;
 
-        if (seenUrls.has(capUrl)) {
-            return;
-        }
+        if (seenUrls.has(capUrl)) return;
 
         seenUrls.add(capUrl);
 
@@ -184,9 +190,9 @@ async function fetchSachetListing() {
     return alerts;
 }
 
-// ------------------------------------------
-// DOWNLOAD AND PARSE CAP DOCUMENT
-// ------------------------------------------
+// ======================================
+// DOWNLOAD AND PARSE CAP XML
+// ======================================
 
 async function fetchCapDetails(alert) {
     const response = await fetch(alert.capUrl);
@@ -223,7 +229,6 @@ async function fetchCapDetails(alert) {
         throw new Error("CAP info block not found.");
     }
 
-    // Prefer English information when available.
     const info =
         infoBlocks.find(block =>
             cleanText(getValue(block, "language"))
@@ -236,7 +241,9 @@ async function fetchCapDetails(alert) {
     );
 
     const affectedAreas = areaBlocks
-        .map(area => cleanText(getValue(area, "areaDesc")))
+        .map(area =>
+            cleanText(getValue(area, "areaDesc"))
+        )
         .filter(Boolean);
 
     const originalSeverity = cleanText(
@@ -272,114 +279,151 @@ async function fetchCapDetails(alert) {
             : ""
     ].filter(Boolean);
 
-    const title = headline || alert.title;
+    const fullTitle = headline || alert.title;
+    const title = fullTitle.slice(0, 200);
 
-    const message =
-        messageParts.join("\n\n") ||
-        title;
+    const message = messageParts.join("\n\n") || fullTitle;
 
     return {
         identifier,
         title,
         message,
-        alertType: event || category || "Disaster Alert",
+        alertType: (event || category || "Disaster Alert").slice(0, 50),
         severity: SEVERITY_MAP[originalSeverity] || null,
         originalSeverity: originalSeverity || null,
-        sender: cleanText(getValue(capAlert, "sender")),
-        publishedAt: parseDate(getValue(capAlert, "sent")),
-        effective: parseDate(getValue(info, "effective")),
-        expiresAt: parseDate(getValue(info, "expires")),
+        sender: cleanText(
+            getValue(capAlert, "sender")
+        ),
+        publishedAt: parseDate(
+            getValue(capAlert, "sent")
+        ),
+        effective: parseDate(
+            getValue(info, "effective")
+        ),
+        expiresAt: parseDate(
+            getValue(info, "expires")
+        ),
         affectedArea: affectedAreas.join(", "),
         sourceUrl: alert.capUrl
     };
 }
 
-// ------------------------------------------
-// INSERT OR UPDATE ALERT IN DATABASE
-// ------------------------------------------
+// ======================================
+// SAVE ALERT AND LOCATION MAPPINGS
+// ======================================
 
 async function saveAlert(details, locations) {
-    const locationId = matchLocation(
+    const locationIds = matchLocations(
         details.affectedArea,
         locations
     );
 
+    const locationId = locationIds[0] || null;
+
+    // expiresAt is now an ISO UTC timestamp.
+    // Do not append another Z.
     const isExpired =
-        details.expiresAt &&
-        new Date(details.expiresAt + "Z") <= new Date();
+        details.expiresAt !== null &&
+        new Date(details.expiresAt).getTime() <= Date.now();
 
-    const result = await pool.query(
-        `INSERT INTO alerts (
-            emergency_id,
-            title,
-            message,
-            alert_type,
-            severity,
-            expires_at,
-            is_active,
-            location_id,
-            source_name,
-            external_id,
-            source_url,
-            published_at,
-            is_official
-        )
-        VALUES (
-            NULL,
-            $1,
-            $2,
-            $3,
-            $4,
-            $5,
-            $6,
-            $7,
-            $8,
-            $9,
-            $10,
-            $11,
-            TRUE
-        )
-        ON CONFLICT (source_name, external_id)
-        WHERE external_id IS NOT NULL
-        DO UPDATE SET
-            title = EXCLUDED.title,
-            message = EXCLUDED.message,
-            alert_type = EXCLUDED.alert_type,
-            severity = EXCLUDED.severity,
-            expires_at = EXCLUDED.expires_at,
-            is_active = EXCLUDED.is_active,
-            location_id = EXCLUDED.location_id,
-            source_url = EXCLUDED.source_url,
-            published_at = EXCLUDED.published_at,
-            is_official = TRUE
-        RETURNING alert_id`,
-        [
-            details.title,
-            details.message,
-            details.alertType,
-            details.severity,
-            details.expiresAt,
-            !isExpired,
+    const client = await pool.connect();
+
+    try {
+        await client.query("BEGIN");
+
+        const result = await client.query(
+            `INSERT INTO alerts (
+                emergency_id,
+                title,
+                message,
+                alert_type,
+                severity,
+                expires_at,
+                is_active,
+                location_id,
+                source_name,
+                external_id,
+                source_url,
+                published_at,
+                is_official
+            )
+            VALUES (
+                NULL, $1, $2, $3, $4, $5, $6,
+                $7, $8, $9, $10, $11, TRUE
+            )
+            ON CONFLICT (source_name, external_id)
+            WHERE external_id IS NOT NULL
+            DO UPDATE SET
+                title = EXCLUDED.title,
+                message = EXCLUDED.message,
+                alert_type = EXCLUDED.alert_type,
+                severity = EXCLUDED.severity,
+                expires_at = EXCLUDED.expires_at,
+                is_active = EXCLUDED.is_active,
+                location_id = EXCLUDED.location_id,
+                source_url = EXCLUDED.source_url,
+                published_at = EXCLUDED.published_at,
+                is_official = TRUE
+            RETURNING alert_id`,
+            [
+                details.title,
+                details.message,
+                details.alertType,
+                details.severity,
+                details.expiresAt,
+                !isExpired,
+                locationId,
+                SOURCE_NAME,
+                details.identifier,
+                details.sourceUrl,
+                details.publishedAt
+            ]
+        );
+
+        const alertId = result.rows[0].alert_id;
+
+        await client.query(
+            `DELETE FROM alert_locations
+             WHERE alert_id = $1`,
+            [alertId]
+        );
+
+        for (const matchedLocationId of locationIds) {
+            await client.query(
+                `INSERT INTO alert_locations
+                    (alert_id, location_id)
+                 VALUES ($1, $2)
+                 ON CONFLICT (alert_id, location_id)
+                 DO NOTHING`,
+                [alertId, matchedLocationId]
+            );
+        }
+
+        await client.query("COMMIT");
+
+        return {
+            alertId,
             locationId,
-            SOURCE_NAME,
-            details.identifier,
-            details.sourceUrl,
-            details.publishedAt
-        ]
-    );
+            locationIds
+        };
 
-    return {
-        alertId: result.rows[0].alert_id,
-        locationId
-    };
+    } catch (error) {
+        await client.query("ROLLBACK");
+        throw error;
+
+    } finally {
+        client.release();
+    }
 }
 
-// ------------------------------------------
+// ======================================
 // MAIN SACHET INGESTION FUNCTION
-// ------------------------------------------
+// ======================================
 
 async function ingestSachetAlerts() {
-    console.log("Starting Maharashtra SACHET ingestion...");
+    console.log(
+        "Starting Maharashtra SACHET ingestion..."
+    );
 
     const summary = {
         totalFound: 0,
@@ -419,6 +463,7 @@ async function ingestSachetAlerts() {
                     originalSeverity: details.originalSeverity,
                     affectedArea: details.affectedArea,
                     locationId: saved.locationId,
+                    locationIds: saved.locationIds,
                     alertId: saved.alertId
                 });
 
