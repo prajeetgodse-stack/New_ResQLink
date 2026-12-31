@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
@@ -5,6 +6,7 @@ import Navbar from "./components/Navbar";
 import CitizenLogin from "./pages/CitizenLogin";
 import CitizenDashboard from "./pages/CitizenDashboard";
 import EmergencyReport from "./pages/EmergencyReport";
+import DisasterNews from "./pages/DisasterNews";
 
 import {
   AlertTriangle,
@@ -221,6 +223,8 @@ function HomePage() {
                   href={
                     service.isHelpline
                       ? "#emergency-helpline"
+                      : service.title === "Disaster Alerts"
+                      ? "/disaster-news"
                       : "/citizen-login"
                   }
                   className={`service-card ${service.color}`}
@@ -523,9 +527,12 @@ function HomePage() {
                   Live Alerts
                 </h3>
 
-                <span className="view-all">
+                <a
+                  href="/disaster-news"
+                  className="view-all"
+                >
                   View All <ArrowRight size={16} />
-                </span>
+                </a>
 
               </div>
 
@@ -664,6 +671,13 @@ function App() {
       <Route
         path="/"
         element={<HomePage />}
+      />
+
+      {/* Disaster alerts and news */}
+
+      <Route
+        path="/disaster-news"
+        element={<DisasterNews />}
       />
 
       {/* Default login route */}

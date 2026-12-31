@@ -10,7 +10,8 @@ const {
     getAlertById,
     createAlert,
     deactivateAlert,
-    ingestSachetAlerts
+    ingestSachetAlerts,
+    ingestGNewsAlerts
 } = require("../controllers/alertController");
 
 // ======================================
@@ -47,7 +48,18 @@ router.post(
 );
 
 // ======================================
-// 3. CREATE A NEW ALERT
+// 3. INGEST GNEWS ARTICLES
+// ADMINISTRATOR ONLY (ROLE ID 4)
+// ======================================
+
+router.post(
+    "/ingest/gnews",
+    authorizeRoles(4),
+    ingestGNewsAlerts
+);
+
+// ======================================
+// 4. CREATE A NEW ALERT
 // ADMINISTRATOR ONLY
 // ======================================
 
@@ -58,7 +70,7 @@ router.post(
 );
 
 // ======================================
-// 4. DEACTIVATE AN ALERT
+// 5. DEACTIVATE AN ALERT
 // ADMINISTRATOR ONLY
 // ======================================
 
@@ -69,7 +81,7 @@ router.patch(
 );
 
 // ======================================
-// 5. GET ALERT BY ID
+// 6. GET ALERT BY ID
 // ======================================
 
 router.get("/:id", getAlertById);

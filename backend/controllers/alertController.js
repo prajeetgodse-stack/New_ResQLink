@@ -5,6 +5,10 @@ const {
     ingestSachetAlerts: runSachetIngestion
 } = require("../services/sachetAlertService");
 
+const {
+    ingestGNewsArticles: runGNewsIngestion
+} = require("../services/gnewsService");
+
 // ======================================
 // HELPER: LOCATION DATA FOR ALERTS
 // ======================================
@@ -322,6 +326,32 @@ const ingestSachetAlerts = async (req, res) => {
 };
 
 // ======================================
+// 6. INGEST GNEWS ARTICLES
+// ======================================
+
+const ingestGNewsAlerts = async (req, res) => {
+    try {
+        const result = await runGNewsIngestion();
+
+        res.status(200).json({
+            message: "GNews ingestion completed.",
+            summary: result
+        });
+
+    } catch (error) {
+        console.error(
+            "GNews ingestion controller error:",
+            error
+        );
+
+        res.status(500).json({
+            message: "GNews ingestion failed.",
+            error: error.message
+        });
+    }
+};
+
+// ======================================
 // EXPORT ALL CONTROLLER FUNCTIONS
 // ======================================
 
@@ -330,5 +360,6 @@ module.exports = {
     getAlertById,
     createAlert,
     deactivateAlert,
-    ingestSachetAlerts
+    ingestSachetAlerts,
+    ingestGNewsAlerts
 };
